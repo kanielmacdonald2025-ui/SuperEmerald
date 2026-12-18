@@ -88,7 +88,7 @@ jobs:
       - name: Release
         env:
           GAME_VERSION: EMERALD
-        run: make -j$(nproc) release
+        run: make -j$(nproc) release O_LEVEL=s
 
   test:
     if: github.actor != 'allcontributors[bot]'
