@@ -713,6 +713,8 @@ static u32 WildEncounterOdds(u32 encounterRate, bool8 ignoreAbility)
 
 static bool8 WildEncounterCheck(u32 encounterRate, bool8 ignoreAbility)
 {
+    if (FlagGet(FLAG_SE_CHEAT_WILD_ENCOUNTERS))
+        return TRUE;
     return EncounterOddsCheck(WildEncounterOdds(encounterRate, ignoreAbility));
 }
 
