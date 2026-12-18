@@ -486,10 +486,18 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
     if (itemId == ITEM_NONE)
         return FALSE;
 
-    // Super Emerald: these two items are not consumed while their cheats are enabled.
+    // Super Emerald: enabled infinite-item cheats keep their items in the Bag.
     if ((itemId == ITEM_RARE_CANDY && FlagGet(FLAG_SE_CHEAT_RARE_CANDY))
      || (itemId == ITEM_MASTER_BALL && FlagGet(FLAG_SE_CHEAT_MASTER_BALL)))
         return TRUE;
+    if (FlagGet(FLAG_SE_CHEAT_TMHM_ACCESS))
+    {
+        for (u32 i = 1; i <= NUM_ALL_MACHINES; i++)
+        {
+            if (gTMHMItemMoveIds[i].itemId == itemId)
+                return TRUE;
+        }
+    }
 
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
@@ -505,6 +513,15 @@ void SE_EnsureCheatItems(void)
         AddBagItem(ITEM_RARE_CANDY, 1);
     if (FlagGet(FLAG_SE_CHEAT_MASTER_BALL) && !CheckBagHasItem(ITEM_MASTER_BALL, 1))
         AddBagItem(ITEM_MASTER_BALL, 1);
+    if (FlagGet(FLAG_SE_CHEAT_TMHM_ACCESS))
+    {
+        for (u32 i = 1; i <= NUM_ALL_MACHINES; i++)
+        {
+            enum Item itemId = gTMHMItemMoveIds[i].itemId;
+            if (itemId != ITEM_NONE && !CheckBagHasItem(itemId, 1))
+                AddBagItem(itemId, 1);
+        }
+    }
 }
 
 // Unsafe function: Only use with functions that already check the slot and count are valid
