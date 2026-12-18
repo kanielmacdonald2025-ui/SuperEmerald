@@ -6813,7 +6813,10 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     if (gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT
      && objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId]
      && FlagGet(FLAG_SE_CHEAT_WALK_THROUGH))
+    {
+        objectEvent->directionOverwrite = DIR_NONE;
         return COLLISION_NONE;
+    }
 
     objectEvent->directionOverwrite = DIR_NONE;
 
