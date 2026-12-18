@@ -6809,6 +6809,12 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
         return COLLISION_NONE;
     #endif
 
+    // Super Emerald: bypass map and object collision only for the player when enabled.
+    if (gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT
+     && objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId]
+     && FlagGet(FLAG_SE_CHEAT_WALK_THROUGH))
+        return COLLISION_NONE;
+
     objectEvent->directionOverwrite = DIR_NONE;
 
     //sideways stairs checks
