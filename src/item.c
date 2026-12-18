@@ -512,6 +512,10 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
 // Super Emerald: make sure an enabled infinite-item cheat has one visible item in the Bag.
 void SE_EnsureCheatItems(void)
 {
+    // Never inject the normal Bag's cheat stock into the Battle Pyramid's restricted Bag.
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG))
+        return;
+
     if (FlagGet(FLAG_SE_CHEAT_RARE_CANDY) && !CheckBagHasItem(ITEM_RARE_CANDY, 1))
         AddBagItem(ITEM_RARE_CANDY, 1);
     if (FlagGet(FLAG_SE_CHEAT_MASTER_BALL) && !CheckBagHasItem(ITEM_MASTER_BALL, 1))
