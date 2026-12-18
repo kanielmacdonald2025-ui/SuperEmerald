@@ -8228,7 +8228,21 @@ s32 CalculateMoveDamage(struct DamageContext *ctx)
     else
         damage = DoMoveDamageCalc(ctx);
 
-    return GetAdjustedDamage(ctx, damage);
+    damage = GetAdjustedDamage(ctx, damage);
+
+    if (damage > 0)
+    {
+        // These field cheats affect only the player's side, never the opponent's.
+        if (FlagGet(FLAG_SE_CHEAT_INFINITE_HP)
+         && GetBattlerSide(ctx->battlerDef) == B_SIDE_PLAYER)
+            damage = 0;
+        else if (FlagGet(FLAG_SE_CHEAT_ONE_HIT_KO)
+              && GetBattlerSide(ctx->battlerAtk) == B_SIDE_PLAYER
+              && GetBattlerSide(ctx->battlerDef) == B_SIDE_OPPONENT)
+            damage = gBattleMons[ctx->battlerDef].hp;
+    }
+
+    return damage;
 }
 
 // for AI so that typeEffectivenessModifier, weather, abilities and holdEffects are calculated only once
