@@ -4493,6 +4493,11 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
     u32 index, bit, mask;
     s8 retVal = 0;
 
+    // Super Emerald: the completion cheat affects Pokédex reads without rewriting save data.
+    if (FlagGet(FLAG_SE_CHEAT_COMPLETE_DEX)
+     && (caseID == FLAG_GET_SEEN || caseID == FLAG_GET_CAUGHT))
+        return TRUE;
+
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
