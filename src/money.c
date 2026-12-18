@@ -68,6 +68,8 @@ static const struct SpritePalette sSpritePalette_MoneyLabel =
 
 u32 GetMoney(u32 *moneyPtr)
 {
+    if (moneyPtr == &gSaveBlock1Ptr->money && FlagGet(FLAG_SE_CHEAT_MAX_MONEY))
+        return MAX_MONEY;
     return *moneyPtr ^ gSaveBlock2Ptr->encryptionKey;
 }
 
