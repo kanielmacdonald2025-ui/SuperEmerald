@@ -18,13 +18,15 @@ SE_EventScript_QuickMenuShow::
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_QuickMenuShowList
 	dynmultipush SE_Text_QuickMenuFly, SE_QUICK_MENU_FLY
 SE_EventScript_QuickMenuShowList::
+	dynmultipush SE_Text_QuickMenuCheats, SE_QUICK_MENU_CHEATS
 	dynmultipush SE_Text_QuickMenuExit, SE_QUICK_MENU_EXIT
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_SE_QUICK_MENU
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_SE_QUICK_MENU
 	switch VAR_RESULT
 	case SE_QUICK_MENU_PC, SE_EventScript_QuickMenuPC
 	case SE_QUICK_MENU_RUN, SE_EventScript_QuickMenuToggleRun
 	case SE_QUICK_MENU_REPEL, SE_EventScript_QuickMenuToggleRepel
 	case SE_QUICK_MENU_FLY, SE_EventScript_QuickMenuFly
+	case SE_QUICK_MENU_CHEATS, SE_EventScript_CheatMenu
 	releaseall
 	end
 
@@ -90,6 +92,8 @@ SE_Text_QuickMenuFly:
 	.string "FLY$"
 SE_Text_QuickMenuExit:
 	.string "EXIT$"
+SE_Text_QuickMenuCheats:
+	.string "CHEATS$"
 SE_Text_QuickMenuNoPC:
 	.string "The PC can't be reached from here.$"
 SE_Text_QuickMenuRunEnabled:
