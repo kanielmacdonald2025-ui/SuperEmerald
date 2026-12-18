@@ -461,7 +461,8 @@
 #define VAR_SN_NEWSPRESS_SPECIES      0x506B // Solaceon News Press request, cleared at the next daily reset
 #define VAR_SN_HONEY_PENDING          0x506C // 21 tree bits over two variables: slathered today
 #define VAR_SN_HONEY_READY            0x506E // 21 tree bits over two variables: ready to check
-#define VAR_SE_QUICK_MENU_ORDER       0x5070 // five quick menu icons, three bits per position
+#define VAR_SE_QUICK_MENU_ORDER       0x5070 // low 16 bits of the six-icon quick-menu order
+#define VAR_SE_QUICK_MENU_ORDER_HI    0x5071 // high bits of the six-icon quick-menu order
 #define VAR_SE_DMAX_TOWER_DATA        0x5064 // 0x5064-0x5068: Sinnoh Battle Tower Dynamax challenge records (swapped with the singles slot)
 
 #define SPECIAL_VARS_START            0x8000
