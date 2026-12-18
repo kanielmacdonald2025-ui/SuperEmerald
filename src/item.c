@@ -38,6 +38,10 @@ static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket);
 static enum Item SanitizeItemId(enum Item itemId);
 static enum Item SanitizeBagItemId(enum Item itemId);
 
+// The TM/HM migration empties these slots before the player can use the Bag.
+STATIC_ASSERT(SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT + SE_BAG_BERRIES_COUNT - BAG_BERRIES_COUNT
+              <= BAG_TMHM_COUNT, BagExtensionFitsLegacyTMHM);
+
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
 #include "data/pokemon/item_effects.h"
@@ -197,9 +201,6 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
     InitializeBagPocket(POCKET_TM_HM, SE_BAG_TMHM_COUNT, gSaveBlock3Ptr->seTMsHMs); // Super Emerald
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
-    // The TM/HM migration empties these slots before the player can use the Bag.
-    STATIC_ASSERT(SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT + SE_BAG_BERRIES_COUNT - BAG_BERRIES_COUNT
-                  <= BAG_TMHM_COUNT, BagExtensionFitsLegacyTMHM);
     gBagPockets[POCKET_POKE_BALLS].extraSlots = gSaveBlock1Ptr->bag.TMsHMs;
     gBagPockets[POCKET_POKE_BALLS].capacity = SE_BAG_POKEBALLS_COUNT;
     gBagPockets[POCKET_BERRIES].extraSlots = gSaveBlock1Ptr->bag.TMsHMs + SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT;
