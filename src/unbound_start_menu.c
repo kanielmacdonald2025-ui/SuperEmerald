@@ -190,12 +190,12 @@ static void GetQuickOrder(u8 *order)
         USM_QUICK_ACTION(SE_QUICK_MENU_FLY), USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
     };
     u16 high = VarGet(VAR_SE_QUICK_MENU_ORDER_HI);
-    u32 packed = VarGet(VAR_SE_QUICK_MENU_ORDER) | ((u32)high << 16);
+    u32 packed = VarGet(VAR_SE_QUICK_MENU_ORDER) | ((u32)(high & 3) << 16);
     u32 seen = 0;
 
-    // Older saves packed five actions into VAR_SE_QUICK_MENU_ORDER. Preserve that
-    // order and insert Cheats immediately before Fly when the new high word is zero.
-    if (high == 0)
+    // Older saves packed five actions and have no format marker in the high word.
+    // Preserve that order and insert Cheats immediately before Fly.
+    if (!(high & 0x8000))
     {
         u8 oldOrder[5];
         u32 oldSeen = 0;
@@ -559,7 +559,7 @@ static void SwapOrder(u8 old, u8 next)
         for (u32 i = 0; i < count; i++)
             packed |= (u32)(saved[i] - MENU_ACTION_COUNT) << (3 * i);
         VarSet(VAR_SE_QUICK_MENU_ORDER, packed & 0xFFFF);
-        VarSet(VAR_SE_QUICK_MENU_ORDER_HI, packed >> 16);
+        VarSet(VAR_SE_QUICK_MENU_ORDER_HI, (packed >> 16) | 0x8000);
     }
 }
 
