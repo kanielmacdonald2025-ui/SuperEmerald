@@ -338,9 +338,9 @@ SE_Text_CheatMaxMoneyOff:
 SE_Text_CheatMaxMoneyOn:
 	.string "MAX MONEY: ON$"
 SE_Text_CheatMovementOff:
-	.string "MOVEMENT OPTIONS: OFF$"
+	.string "RUN ANYWHERE: OFF$"
 SE_Text_CheatMovementOn:
-	.string "MOVEMENT OPTIONS: ON$"
+	.string "RUN ANYWHERE: ON$"
 SE_Text_CheatWalkThroughOff:
 	.string "WALK THROUGH WALLS: OFF$"
 SE_Text_CheatWalkThroughOn:
