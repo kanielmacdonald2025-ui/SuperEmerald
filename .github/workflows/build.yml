@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - upcoming
+      - cheat-menu-development
   pull_request:
 
 env:
