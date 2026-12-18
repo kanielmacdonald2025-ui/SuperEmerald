@@ -260,8 +260,8 @@ TEST("SE journal: the Plates count those in the Bag and held by the party")
             AddBagItem(it, 1);
     }
     EXPECT_EQ(FindEntry(title)->progress, 16);
-    CreateMon(&gPlayerParty[0], SPECIES_ARCEUS, 80, 0, OTID_STRUCT_PLAYER_ID);
-    SetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM, &item);
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_ARCEUS, 80, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM, &item);
     EXPECT_EQ(FindEntry(title)->progress, 17);
     EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("SINNOH · HALL OF ORIGIN")));
     FlagSet(FLAG_SE_PLATES_REWARD);
