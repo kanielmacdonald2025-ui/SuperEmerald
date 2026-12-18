@@ -1,5 +1,6 @@
 @ Super Emerald: L-button cheat menu. Toggles are saved as existing game flags.
 SE_EventScript_CheatMenu::
+	special SE_EnsureCheatItems
 	dynmultipush SE_Text_CheatItems, SE_CHEAT_CATEGORY_ITEMS
 	dynmultipush SE_Text_CheatPokemon, SE_CHEAT_CATEGORY_POKEMON
 	dynmultipush SE_Text_CheatShiny, SE_CHEAT_CATEGORY_SHINY
@@ -173,6 +174,7 @@ SE_EventScript_CheatCollectionNextTMHM::
 SE_EventScript_CheatToggleRareCandy::
 	goto_if_set FLAG_SE_CHEAT_RARE_CANDY, SE_EventScript_CheatDisableRareCandy
 	setflag FLAG_SE_CHEAT_RARE_CANDY
+	special SE_EnsureCheatItems
 	goto SE_EventScript_CheatItems
 SE_EventScript_CheatDisableRareCandy::
 	clearflag FLAG_SE_CHEAT_RARE_CANDY
@@ -181,6 +183,7 @@ SE_EventScript_CheatDisableRareCandy::
 SE_EventScript_CheatToggleMasterBall::
 	goto_if_set FLAG_SE_CHEAT_MASTER_BALL, SE_EventScript_CheatDisableMasterBall
 	setflag FLAG_SE_CHEAT_MASTER_BALL
+	special SE_EnsureCheatItems
 	goto SE_EventScript_CheatItems
 SE_EventScript_CheatDisableMasterBall::
 	clearflag FLAG_SE_CHEAT_MASTER_BALL
