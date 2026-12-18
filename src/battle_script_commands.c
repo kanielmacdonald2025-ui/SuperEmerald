@@ -1091,6 +1091,12 @@ static void Cmd_datahpupdate(void)
     if (gBattleControllerExecFlags)
         return;
 
+    // Super Emerald: prevent residual and other passive damage to the player's side.
+    if (gBattleStruct->passiveHpUpdate[battler] > 0
+     && FlagGet(FLAG_SE_CHEAT_INFINITE_HP)
+     && IsOnPlayerSide(battler))
+        gBattleStruct->passiveHpUpdate[battler] = 0;
+
     if (gBattleStruct->passiveHpUpdate[battler] < 0)
     {
         // Negative damage is HP gain
