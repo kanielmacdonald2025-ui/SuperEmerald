@@ -485,11 +485,25 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
     if (itemId == ITEM_NONE)
         return FALSE;
 
+    // Super Emerald: these two items are not consumed while their cheats are enabled.
+    if ((itemId == ITEM_RARE_CANDY && FlagGet(FLAG_SE_CHEAT_RARE_CANDY))
+     || (itemId == ITEM_MASTER_BALL && FlagGet(FLAG_SE_CHEAT_MASTER_BALL)))
+        return TRUE;
+
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
         return RemovePyramidBagItem(itemId, count);
 
     return BagPocket_RemoveItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
+}
+
+// Super Emerald: make sure an enabled infinite-item cheat has one visible item in the Bag.
+void SE_EnsureCheatItems(void)
+{
+    if (FlagGet(FLAG_SE_CHEAT_RARE_CANDY) && !CheckBagHasItem(ITEM_RARE_CANDY, 1))
+        AddBagItem(ITEM_RARE_CANDY, 1);
+    if (FlagGet(FLAG_SE_CHEAT_MASTER_BALL) && !CheckBagHasItem(ITEM_MASTER_BALL, 1))
+        AddBagItem(ITEM_MASTER_BALL, 1);
 }
 
 // Unsafe function: Only use with functions that already check the slot and count are valid
