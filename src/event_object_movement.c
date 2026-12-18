@@ -3167,6 +3167,13 @@ bool32 SE_DMAX_IsObjectHidden(u16 flagId);
 bool32 SE_TERA_IsObjectHidden(u16 flagId);
 bool32 SE_HOENN_IsObjectHidden(u16 flagId);
 
+// Super Emerald: the legendary encounter cheat re-enables the added static legendary encounters.
+static bool32 IsSELegendFlag(u16 flagId)
+{
+    return flagId == FLAG_SE_LEG_NAGANADEL
+        || (flagId >= FLAG_SE_LEGENDS_START && flagId <= FLAG_SE_LEGENDS_END);
+}
+
 // Continuing a save rebuilds active sprites from the save before normal map spawning.
 void SE_RemoveHiddenSavedLegends(void)
 {
@@ -3180,7 +3187,8 @@ void SE_RemoveHiddenSavedLegends(void)
         const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(obj->localId, obj->mapNum, obj->mapGroup);
         // An older save in adjacent Route 21 can retain the Cinnabar object.
         if ((header->regionMapSectionId == MAPSEC_CINNABAR_ISLAND && obj->graphicsId == OBJ_EVENT_GFX_SPECIES(RESHIRAM))
-         || (template != NULL && SE_ShouldHideLegend(template->flagId, header->regionMapSectionId)))
+         || (template != NULL && SE_ShouldHideLegend(template->flagId, header->regionMapSectionId)
+             && !(FlagGet(FLAG_SE_CHEAT_LEGENDARY) && IsSELegendFlag(template->flagId))))
             obj->active = FALSE;
     }
 }
@@ -3215,6 +3223,8 @@ static bool32 IsObjectTemplateHidden(u16 flagId)
         return SE_HOENN_IsObjectHidden(flagId);
     if (flagId == FLAG_SE_QUEST_JASMINE_LIGHTHOUSE)
         return !FlagGet(FLAG_JOHTO_BADGE6_GET);
+    if (FlagGet(FLAG_SE_CHEAT_LEGENDARY) && IsSELegendFlag(flagId))
+        return FALSE;
     if (FlagGet(flagId) || SE_ShouldHideLegend(flagId, gMapHeader.regionMapSectionId))
         return TRUE;
     // Super Emerald: the Mega Stones fall over Hoenn when Steven gives the Mega Ring
