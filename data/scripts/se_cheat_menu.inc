@@ -280,6 +280,7 @@ SE_EventScript_CheatDisableCompleteDex::
 SE_EventScript_CheatToggleTMHM::
 	goto_if_set FLAG_SE_CHEAT_TMHM_ACCESS, SE_EventScript_CheatDisableTMHM
 	setflag FLAG_SE_CHEAT_TMHM_ACCESS
+	special SE_EnsureCheatItems
 	goto SE_EventScript_CheatCollection
 SE_EventScript_CheatDisableTMHM::
 	clearflag FLAG_SE_CHEAT_TMHM_ACCESS
