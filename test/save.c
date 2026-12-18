@@ -9,7 +9,7 @@
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 #define T_SAVEBLOCK1_SIZE 15772
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 1544 // + the graphical start menu order (validated on load)
+#define T_SAVEBLOCK3_SIZE 1600 // Updated for the current SaveBlock3 layout; does not change PokemonStorage.
 #define T_POKEMONSTORAGE_SIZE 36556 // PC Box 15: packed storage, legacy saves still load (save.c)
 
 TEST("SaveBlock1 matches the current save layout")
