@@ -258,6 +258,22 @@
 #define FLAG_SE_HIDE_SNOWPOINT_MAYLENE 0x32FC // Snowpoint Center: MAYLENE is back at the VEILSTONE GYM
 #define FLAG_SE_AUTO_RUN             0x32E9 // L menu: run without holding B (B then walks)
 #define FLAG_SE_INFINITE_REPEL       0x32EA // L menu: weaker wild Pokemon never appear (like a Repel that never runs out)
+// Super Emerald: optional in-game cheat menu settings (0x3270-0x327D).
+#define FLAG_SE_CHEAT_RARE_CANDY      0x3270
+#define FLAG_SE_CHEAT_MASTER_BALL     0x3271
+#define FLAG_SE_CHEAT_ALL_ITEMS       0x3272
+#define FLAG_SE_CHEAT_WILD_ENCOUNTERS 0x3273
+#define FLAG_SE_CHEAT_LEGENDARY       0x3274
+#define FLAG_SE_CHEAT_SHINY           0x3275
+#define FLAG_SE_CHEAT_MAX_STATS       0x3276
+#define FLAG_SE_CHEAT_INFINITE_HP     0x3277
+#define FLAG_SE_CHEAT_ONE_HIT_KO      0x3278
+#define FLAG_SE_CHEAT_MAX_MONEY       0x3279
+#define FLAG_SE_CHEAT_MOVEMENT        0x327A
+#define FLAG_SE_CHEAT_WALK_THROUGH    0x327B
+#define FLAG_SE_CHEAT_COMPLETE_DEX    0x327C
+#define FLAG_SE_CHEAT_TMHM_ACCESS     0x327D
+
 #define FLAG_SE_PILLAR_COVE_ITEM     0x32FD // Five Island: item on the sand spit west of the MEMORIAL PILLAR (fisher hint)
 #define FLAG_SE_GIOVANNI_REWARD_PENDING 0x32FE
 #define FLAG_SE_CYRUS_REWARD_PENDING    0x32FF
