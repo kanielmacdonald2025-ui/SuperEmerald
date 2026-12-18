@@ -310,9 +310,9 @@ SE_Text_CheatMasterBallOff:
 SE_Text_CheatMasterBallOn:
 	.string "MASTER BALL: ON$"
 SE_Text_CheatAllItemsOff:
-	.string "ALL ITEMS: OFF$"
+	.string "INFINITE ITEMS: OFF$"
 SE_Text_CheatAllItemsOn:
-	.string "ALL ITEMS: ON$"
+	.string "INFINITE ITEMS: ON$"
 SE_Text_CheatWildEncountersOff:
 	.string "WILD ENCOUNTERS: OFF$"
 SE_Text_CheatWildEncountersOn:
