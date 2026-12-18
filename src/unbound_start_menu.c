@@ -104,6 +104,7 @@ static const struct
     [USM_QUICK_ACTION(SE_QUICK_MENU_REPEL)] = {sIconQuickRepel, COMPOUND_STRING("Repel: Off")},
     [USM_QUICK_ACTION(SE_QUICK_MENU_EXIT)] = {sIconQuickExit, COMPOUND_STRING("Exit")},
     [USM_QUICK_ACTION(SE_QUICK_MENU_FLY)] = {sIconQuickFly, COMPOUND_STRING("Fly")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_CHEATS)] = {sIconDebug, COMPOUND_STRING("Cheats")},
 };
 
 #define USM_ARROW USM_ACTION_COUNT
@@ -185,11 +186,42 @@ static void GetQuickOrder(u8 *order)
 {
     static const u8 sDefaultQuickOrder[] = {
         USM_QUICK_ACTION(SE_QUICK_MENU_PC), USM_QUICK_ACTION(SE_QUICK_MENU_RUN),
-        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_FLY),
-        USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
+        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_CHEATS),
+        USM_QUICK_ACTION(SE_QUICK_MENU_FLY), USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
     };
-    u16 packed = VarGet(VAR_SE_QUICK_MENU_ORDER);
+    u16 high = VarGet(VAR_SE_QUICK_MENU_ORDER_HI);
+    u32 packed = VarGet(VAR_SE_QUICK_MENU_ORDER) | ((u32)high << 16);
     u32 seen = 0;
+
+    // Older saves packed five actions into VAR_SE_QUICK_MENU_ORDER. Preserve that
+    // order and insert Cheats immediately before Fly when the new high word is zero.
+    if (high == 0)
+    {
+        u8 oldOrder[5];
+        u32 oldSeen = 0;
+        u16 oldPacked = VarGet(VAR_SE_QUICK_MENU_ORDER);
+        for (u32 i = 0; i < ARRAY_COUNT(oldOrder); i++)
+        {
+            u8 action = oldPacked & 7;
+            if (action >= 5 || (oldSeen & (1u << action)))
+            {
+                memcpy(order, sDefaultQuickOrder, sizeof(sDefaultQuickOrder));
+                return;
+            }
+            oldOrder[i] = action;
+            oldSeen |= 1u << action;
+            oldPacked >>= 3;
+        }
+        u32 out = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(oldOrder); i++)
+        {
+            if (oldOrder[i] == SE_QUICK_MENU_FLY)
+                order[out++] = USM_QUICK_ACTION(SE_QUICK_MENU_CHEATS);
+            order[out++] = USM_QUICK_ACTION(oldOrder[i]);
+        }
+        return;
+    }
+
     for (u32 i = 0; i < SE_QUICK_MENU_COUNT; i++)
     {
         u8 action = packed & 7;
@@ -480,8 +512,8 @@ bool32 Usm_OpenQuick(bool32 canFly)
 {
     static const u8 sQuickActions[] = {
         USM_QUICK_ACTION(SE_QUICK_MENU_PC), USM_QUICK_ACTION(SE_QUICK_MENU_RUN),
-        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
-        USM_QUICK_ACTION(SE_QUICK_MENU_FLY),
+        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_CHEATS),
+        USM_QUICK_ACTION(SE_QUICK_MENU_EXIT), USM_QUICK_ACTION(SE_QUICK_MENU_FLY),
     };
     return OpenMenu(sQuickActions, ARRAY_COUNT(sQuickActions) - !canFly, TRUE);
 }
@@ -523,10 +555,11 @@ static void SwapOrder(u8 old, u8 next)
 
     if (sMenu->quick)
     {
-        u16 packed = 0;
+        u32 packed = 0;
         for (u32 i = 0; i < count; i++)
-            packed |= (saved[i] - MENU_ACTION_COUNT) << (3 * i);
-        VarSet(VAR_SE_QUICK_MENU_ORDER, packed);
+            packed |= (u32)(saved[i] - MENU_ACTION_COUNT) << (3 * i);
+        VarSet(VAR_SE_QUICK_MENU_ORDER, packed & 0xFFFF);
+        VarSet(VAR_SE_QUICK_MENU_ORDER_HI, packed >> 16);
     }
 }
 
