@@ -739,6 +739,7 @@ gSpecials::
 	def_special SE_SwapMapMetatiles
 	def_special SE_SetTransferredSpeciesFromBox
 	def_special SE_CanUsePortablePC
+	def_special SE_EnsureCheatItems
 	def_special SE_CanQuickFly
 	def_special SE_QuickFly
 	def_special SeBufferStarterMegaStone
