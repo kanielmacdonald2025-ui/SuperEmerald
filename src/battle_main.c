@@ -3010,6 +3010,8 @@ void SwitchInClearSetData(enum BattlerId battlerLeavingField, struct Volatiles *
         for (enum Stat stat = 0; stat < NUM_BATTLE_STATS; stat++)
         {
             gBattleMons[battlerLeavingField].statStages[stat] = DEFAULT_STAT_STAGE;
+            if (FlagGet(FLAG_SE_CHEAT_MAX_STATS) && IsOnPlayerSide(battlerLeavingField))
+                gBattleMons[battlerLeavingField].statStages[stat] = MAX_STAT_STAGE;
         }
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
@@ -3103,6 +3105,8 @@ void FaintClearSetData(enum BattlerId battlerLeavingField)
     for (enum Stat stat = 0; stat < NUM_BATTLE_STATS; stat++)
     {
         gBattleMons[battlerLeavingField].statStages[stat] = DEFAULT_STAT_STAGE;
+        if (FlagGet(FLAG_SE_CHEAT_MAX_STATS) && IsOnPlayerSide(battlerLeavingField))
+            gBattleMons[battlerLeavingField].statStages[stat] = MAX_STAT_STAGE;
     }
 
     bool32 keepTransformed = gBattleMons[battlerLeavingField].volatiles.transformed;
@@ -3193,7 +3197,11 @@ static void DoBattleIntro(void)
                 gBattleStruct->battlerState[battler].hpOnSwitchout = gBattleMons[battler].hp;
                 memset(&gBattleMons[battler].volatiles, 0, sizeof(struct Volatiles));
                 for (i = 0; i < NUM_BATTLE_STATS; i++)
+                {
                     gBattleMons[battler].statStages[i] = DEFAULT_STAT_STAGE;
+                    if (FlagGet(FLAG_SE_CHEAT_MAX_STATS) && IsOnPlayerSide(battler))
+                        gBattleMons[battler].statStages[i] = MAX_STAT_STAGE;
+                }
                 #if TESTING
                 if (gTestRunnerEnabled)
                 {
