@@ -498,6 +498,9 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
                 return TRUE;
         }
     }
+    // Super Emerald: keep every non-key item already in the Bag.
+    if (FlagGet(FLAG_SE_CHEAT_ALL_ITEMS) && GetItemPocket(itemId) != POCKET_KEY_ITEMS)
+        return TRUE;
 
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
