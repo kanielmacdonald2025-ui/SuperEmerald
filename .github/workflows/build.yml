@@ -90,6 +90,20 @@ jobs:
           GAME_VERSION: EMERALD
         run: make -j$(nproc) release O_LEVEL=s
 
+      - name: Verify release ROM
+        run: |
+          test -s pokeemerald-release.gba
+          file pokeemerald-release.gba
+          sha256sum pokeemerald-release.gba
+
+      - name: Upload Super Emerald ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuperEmerald-MyBoy-Android
+          path: pokeemerald-release.gba
+          if-no-files-found: error
+          retention-days: 30
+
   test:
     if: github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
