@@ -18,6 +18,7 @@
         - [MSYS2](./install/windows/MSYS2.md)
         - [WSL](./install/windows/WSL.md)
 - [Run documentation site locally](local_mdbook/index.md)
+- [Pokéforge (Super Emerald)](se/pkforge.md)
     - [Ubuntu WSL1/WSL2](local_mdbook/ubuntu_WSL.md)
 - [Contributing](./CONTRIBUTING.md)
 - [Styleguide and Principles](./STYLEGUIDE.md)
