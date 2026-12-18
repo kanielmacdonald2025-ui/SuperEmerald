@@ -326,9 +326,9 @@ SE_Text_CheatShinyOff:
 SE_Text_CheatShinyOn:
 	.string "SHINY ENCOUNTERS: ON$"
 SE_Text_CheatMaxStatsOff:
-	.string "MAX STATS: OFF$"
+	.string "MAX BATTLE STATS: OFF$"
 SE_Text_CheatMaxStatsOn:
-	.string "MAX STATS: ON$"
+	.string "MAX BATTLE STATS: ON$"
 SE_Text_CheatInfiniteHPOff:
 	.string "INFINITE HP: OFF$"
 SE_Text_CheatInfiniteHPOn:
