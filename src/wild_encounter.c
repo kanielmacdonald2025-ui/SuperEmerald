@@ -544,7 +544,22 @@ void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
+    if (FlagGet(FLAG_SE_CHEAT_SHINY))
+    {
+        // Construct a PID whose shiny value is guaranteed to be below SHINY_ODDS.
+        // This intentionally overrides synchronized gender/nature while the cheat is active.
+        u32 otId = READ_OTID_FROM_SAVE;
+        u16 shinyValue = Random() % SHINY_ODDS;
+        u16 personalityHi = Random();
+        u16 personalityLo = personalityHi ^ HIHALF(otId) ^ LOHALF(otId) ^ shinyValue;
+        personality = ((u32)personalityHi << 16) | personalityLo;
+    }
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    if (FlagGet(FLAG_SE_CHEAT_SHINY))
+    {
+        bool8 shiny = TRUE;
+        SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
+    }
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
 }
 
